@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Counter with Attempts</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        #box {
+            height: 250px;
+            width: 40%;
+            margin: auto;
+            margin-top: 100px;
+            border: 1px solid black;
+            border-radius: 10px;
+            box-shadow: 5px 5px 10px gray;
+            text-align: center;
+            padding-top: 20px;
+        }
+
+        input[type="text"] {
+            width: 70%;
+            padding: 8px;
+            font-size: 20px;
+            margin-top: 10px;
+        }
+
+        #result {
+            margin-top: 15px;
+        }
+
+        #counter {
+            color: red;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        #image1 {
+            height: 100px;
+            display: none;
+            margin: auto;
+            margin-top: 150px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <img id="image1" src="images/loading.gif" alt="Loading">
+
+    <div id="box">
+        <h2>Character Counter</h2>
+
+        <input type="text" id="txtData" onkeyup="set()">
+
+        <h1 id="result">0</h1>
+
+        <h2 id="counter">3 Attempts Left</h2>
+    </div>
+
+    <script>
+
+        var count = 3;
+
+        function set() {
+
+            var st = document.getElementById("txtData").value;
+
+            document.getElementById("result").innerHTML = st.length;
+
+            // Change color according to length
+            if (st.length <= 10) {
+                document.getElementById("result").style.color = "black";
+            }
+            else if (st.length <= 20) {
+                document.getElementById("result").style.color = "orange";
+            }
+            else if (st.length <= 30) {
+                document.getElementById("result").style.color = "green";
+            }
+            else {
+                document.getElementById("result").style.color = "red";
+            }
+
+            // If character limit exceeds
+            if (st.length > 40) {
+
+                count--;
+
+                if (count == 2) {
+                    document.getElementById("counter").innerHTML = "2 Attempts Left";
+                }
+                else if (count == 1) {
+                    document.getElementById("counter").innerHTML = "Last Attempt";
+                }
+                else if (count == 0) {
+                    document.getElementById("counter").innerHTML = "No Attempts Left";
+                    document.getElementById("txtData").disabled = true;
+                }
+
+                document.getElementById("box").style.display = "none";
+                document.getElementById("image1").style.display = "block";
+
+                setTimeout(reset, 3000);
+            }
+        }
+
+        function reset() {
+
+            document.getElementById("box").style.display = "block";
+            document.getElementById("image1").style.display = "none";
+
+            document.getElementById("txtData").value = "";
+            document.getElementById("result").innerHTML = "0";
+            document.getElementById("result").style.color = "black";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Aman</h1>
+    <h2>Vipul</h2>
+    <h3>Navin</h3>
+    <h1>Vinay</h1>
+    <h2>Pulkit</h2>
+    <h2>Amar</h2>
+    <h3>Navneet</h3>
+    <h1>vishu</h1>
+    <button onclick="setH1()">H1</button>
+    <button onclick="setH2()">H2</button>
+    <button onclick="setH3()">H3</button>
+    <br>
+    <script>
+        function setH1() {
+            var arr = document.getElementsByTagName("h1")
+            i = 0
+            while (i <= arr.length - 1) {
+                arr[i].style.backgroundColor = "red"
+                // console.log(arr[i])
+                i = i + 1
+            }
+        }
+
+    function setH2() {
+            var arr = document.getElementsByTagName("h2")
+            i = 0
+            while (i <= arr.length - 1) {
+                arr[i].style.backgroundColor = "red"
+                // console.log(arr[i])
+                i = i + 1
+            }
+        }
+        function setH3() {
+            var arr = document.getElementsByTagName("h3")
+            i = 0
+            while (i <= arr.length - 1) {
+                arr[i].style.backgroundColor = "red"
+                // console.log(arr[i])
+                i = i + 1
+            }
+        }
+ 
+    </script>
+</body>
+
+</html>

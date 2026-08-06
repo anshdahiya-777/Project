@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #box1{
+            height: 300px;
+            width: 400px;
+            border: 1px solid black;
+            border-radius: 10px;
+            margin: auto;
+            margin-top: 100px;
+        }
+
+         #box2{
+            height: 200px;
+            width: 300px;
+            border: 1px solid black;
+            border-radius: 10px;
+            margin: auto;
+            margin-top: 50px;
+        }
+         #box3{
+            height: 100px;
+            width: 200px;
+            border: 1px solid black;
+            border-radius: 10px;
+            margin: auto;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    # parent Child Relationaship
+       <div id="box1">
+            <div id="box2">
+                <div id="box3">
+
+                </div>
+            </div>
+       </div>
+       <script>
+           var box1=  document.getElementById("box1")
+           var box2=box1.childNodes[1]
+           var box3=box2.childNodes[1]
+           console.log(box3)
+
+      var box3=  document.getElementById("box3")
+          var box2=box3.parentNode
+          console.log(box2.parentNode)
+       </script>
+</body>
+</html>

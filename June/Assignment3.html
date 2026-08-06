@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+
+    <style>
+        #box {
+            height: 400px;
+            width: 40%;
+            border-radius: 10px;
+            border: 1px solid black;
+            margin: auto;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        input {
+            width: 70%;
+            padding: 8px;
+            font-size: 20px;
+            margin: 10px 0px;
+        }
+
+        button {
+            font-size: 18px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .password-box {
+            width: 73%;
+            margin: auto;
+            position: relative;
+        }
+
+        .password-box input {
+            width: 100%;
+            box-sizing: border-box;
+            padding-right: 45px;
+        }
+
+        .password-box img {
+            width: 28px;
+            height: 28px;
+            position: absolute;
+            right: 10px;
+            top: 30px;
+            transform: translateY(-50%);
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="box">
+        <h2>Login Panel.....</h2>
+
+        <input id="txtId" type="text" placeholder="Enter Id:">
+
+        <div class="password-box">
+            <input id="txtPwd" type="password" placeholder="Enter Password:">
+            <img id="eye" src="image 6.jpg" onclick="togglePassword()">
+        </div>
+
+        <br>
+
+        <button onclick="login()">Login</button>
+        <button>Reset</button>
+
+        <h2 id="result"></h2>
+        <h2 id="balance"></h2>
+    </div>
+
+    <script>
+
+        var turn = 3;
+
+        function togglePassword() {
+
+            var pwd = document.getElementById("txtPwd");
+            var eye = document.getElementById("eye");
+
+            if (pwd.type == "password") {
+                pwd.type = "text";
+                eye.src = "image 5.jpg";     // Open Eye
+            }
+            else {
+                pwd.type = "password";
+                eye.src = "image 6.jpg";     // Closed Eye
+            }
+        }
+
+        function login() {
+
+            var id = document.getElementById("txtId").value;
+            var password = document.getElementById("txtPwd").value;
+
+            if (id == "Ram") {
+
+                if (password == "1234") {
+
+                    var x = confirm("Are you sure....");
+
+                    if (x == true)
+                        window.location.href = "index1.html";
+                    else
+                        alert("Try again");
+
+                }
+                else {
+
+                    turn--;
+
+                    document.getElementById("result").innerHTML = "Wrong Password";
+                    document.getElementById("balance").innerHTML = "You have " + turn + " attempts left.";
+                }
+
+            }
+            else {
+
+                turn--;
+
+                document.getElementById("result").innerHTML = "Wrong User ID";
+                document.getElementById("balance").innerHTML = "You have " + turn + " attempts left.";
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

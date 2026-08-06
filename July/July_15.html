@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>local storage table </title>
+    <style>
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+        
+        input:not([type="checkbox"]) {
+            width: 150px;
+            height: 45px;
+            padding: 0 12px;
+            margin: 8px 0;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        
+        input:not([type="checkbox"]):focus {
+            border-color: royalblue;
+            box-shadow: 0 0 5px rgba(65, 105, 225, 0.4);
+        }
+        
+        table,
+        th,
+        td {
+            border: 2px solid black;
+        }
+        
+        th,
+        td {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        button {
+            margin-top: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <input placeholder="Enter Name:" type="text" id="txtName"> <br>
+    <input placeholder="Enter Phone:" type="text" id="txtPhone"> <br>
+    <input placeholder="Enter Address:" type="text" id="txtAddress"> <br>
+    <button onclick="save()">Save</button>
+    <button onclick="show()">Show</button>
+    <button onclick="selected()">selected</button><br>
+    <table>
+        <thead>
+            <tr>
+                <!-- <input type="checkbox" id="selectAll" onclick="selectAllRows()"> -->
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody id="tbody">
+
+        </tbody>
+    </table>
+
+
+    <script>
+        var arr = []
+
+        function show() {
+
+            arr = JSON.parse(localStorage.getItem("first"))
+
+            if (arr == null) {
+                arr = []
+            }
+
+            var tbody = document.getElementById("tbody")
+            tbody.innerHTML = ""
+
+            for (var i = 0; i < arr.length; i++) {
+
+                tbody.innerHTML += `
+        <tr>
+            <td>${arr[i].Name}</td>
+            <td>${arr[i].Phone}</td>
+            <td>${arr[i].Address}</td>
+            <td>
+                <button onclick="del(${i})">Delete</button>
+            </td>
+        </tr>
+        `
+            }
+        }
+
+        function save() {
+
+            arr = JSON.parse(localStorage.getItem("first"))
+
+            if (arr == null) {
+                arr = []
+            }
+
+            var name = document.getElementById("txtName").value
+            var phone = document.getElementById("txtPhone").value
+            var address = document.getElementById("txtAddress").value
+
+            var obj = {
+                Name: name,
+                Phone: phone,
+                Address: address
+            }
+
+            arr.push(obj)
+
+            localStorage.setItem("first", JSON.stringify(arr))
+
+            document.getElementById("txtName").value = ""
+            document.getElementById("txtPhone").value = ""
+            document.getElementById("txtAddress").value = ""
+
+            show()
+        }
+
+        function del(index) {
+
+            arr = JSON.parse(localStorage.getItem("first"))
+
+            arr.splice(index, 1)
+
+            localStorage.setItem("first", JSON.stringify(arr))
+
+            show()
+        }
+
+        show()
+
+        function selectAllRows() {
+
+            var all = document.getElementById("selectAll")
+            var checks = document.getElementsByClassName("rowCheck")
+
+            for (var i = 0; i < checks.length; i++) {
+                checks[i].checked = all.checked
+            }
+
+        }
+
+
+        function deleteSelected() {
+
+            arr = JSON.parse(localStorage.getItem("first"))
+
+            var checks = document.getElementsByClassName("rowCheck")
+
+            var newArr = []
+
+            for (var i = 0; i < arr.length; i++) {
+
+                if (!checks[i].checked) {
+                    newArr.push(arr[i])
+                }
+
+            }
+
+            localStorage.setItem("first", JSON.stringify(newArr))
+
+            show()
+
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box1 {
+            height: 300px;
+            width: 25%;
+            margin: auto;
+            margin-top: 50px;
+            border: 1px solid black;
+
+            text-align: center;
+        }
+
+        .box {
+            height: 300px;
+            width: 25%;
+            margin: 4%;
+            margin-top: 50px;
+
+            float: left;
+            text-align: center;
+        }
+
+        img {
+            height: 50px;
+            width: 50px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+</head>
+
+<body>
+
+    <div class="box1">
+        <h3>Upload Pdf</h3>
+        <hr>
+        <input onchange="set(this)" type="file" id="fileUploader">
+    </div>
+
+    <div class="box">
+        <h2>All Excel File </h2>
+        <hr>
+        <table border="2" class="table table-bordered">
+            <thead>FileName</thead>
+            <tbody id="excelBody"></tbody>
+        </table>
+    </div>
+    <div class="box">
+        <h2>All PDF File </h2>
+        <hr>
+        <table border="2" class="table table-bordered">
+            <thead>FileName</thead>
+            <tbody id="pdfBody"></tbody>
+        </table>
+    </div>
+    <div class="box">
+        <h2>All IMAGE File </h2>
+        <hr>
+        <table border="2" class="table table-bordered">
+            <thead>FileName</thead>
+            <tbody id="imgBody"></tbody>
+        </table>
+    </div>
+
+    <script>
+        function set(currentItem) {
+            var file = currentItem.files[0]
+            var ext = file.name.split(".")[1]
+
+            var reader = new FileReader()
+            reader.readAsDataURL(file)
+            const fileURL = URL.createObjectURL(file);
+            reader.onload = function () {
+
+                if (ext == "pdf") {
+                    var row = document.createElement("tr")
+                    var cell1 = document.createElement("td")
+                    var image1 = document.createElement("img")
+                    var a = document.createElement("a")
+
+                    image1.src = "pdf.png"
+                    a.setAttribute("target", "_blank")
+                    a.setAttribute("href", fileURL)
+                    a.append(image1)
+                    cell1.append(a)
+                    row.append(cell1)
+                    document.getElementById("pdfBody").append(row)
+                }
+                else if (ext == "xlsx") {
+                    var row = document.createElement("tr")
+                    var cell1 = document.createElement("td")
+                    var image1 = document.createElement("img")
+                    var a = document.createElement("a")
+
+                    image1.src = "excel.jpg"
+                    a.setAttribute("target", "_blank")
+                    a.setAttribute("href", fileURL)
+                    a.append(image1)
+                    cell1.append(a)
+                    row.append(cell1)
+                    document.getElementById("excelBody").append(row)
+                }
+                else if (ext == "jpg" || ext == "jpeg" || ext == "png") {
+                    var row = document.createElement("tr")
+                    var cell1 = document.createElement("td")
+                    var image1 = document.createElement("img")
+                    image1.src = reader.result
+                    cell1.append(image1)
+                    row.append(cell1)
+                    document.getElementById("imgBody").append(row)
+                }
+                else {
+                    alert("Wrong format , sorry not allowed")
+                }
+            }
+        }
+    </script>
+
+</body>
+
+</html>

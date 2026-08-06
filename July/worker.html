@@ -1,0 +1,37 @@
+<html>
+    <head>
+        <title>Document</title>
+        <style>
+        #txtServices {
+            width: 300px;
+            padding: 8px;
+            font-size: 16px;
+        }
+    </style>
+    </head>
+    <body>
+         <input id="txtServices" type="number" placeholder="Enter Time Taken By The Worker">
+         <br>
+         <button onclick="checkEfficency()">Check Efficency</button>
+         <h1 id="result"></h1>
+         <script>
+        function checkEfficency(){
+
+           var timetaken = Number(document.getElementById("txtServices").value);
+
+            if (timetaken >= 2 && timetaken < 3) {
+                document.getElementById("result").innerHTML = "Highly Efficient";
+            }
+            else if (timetaken >= 3 && timetaken < 4) {
+                document.getElementById("result").innerHTML = "Improve Speed";
+            }
+            else if (timetaken >= 4 && timetaken <= 5) {
+                document.getElementById("result").innerHTML = "Training Required to Improve Speed";
+            }
+            else {
+                document.getElementById("result").innerHTML = "Leave the Company";
+            }
+        }
+         </script>
+    </body>
+</html>

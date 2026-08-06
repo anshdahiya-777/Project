@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <select id="sltGender">
+        <option>Male</option>
+        <option>Female</option>
+    </select>
+    <br>
+    <input id="txtServices" type="number" placeholder="Enter year of services:"> <br>
+    <select id="sltQualification">
+        <option>Post-Graduate</option>
+        <option>Graduate</option>
+    </select>
+    <br>
+    <button onclick="set()">Check Salary.... </button>
+    <h1 id="result"></h1>
+    <script>
+        function set() {
+            var gender = document.getElementById("sltGender").value
+            var years = document.getElementById("txtServices").value
+            var qualification = document.getElementById("sltQualification").value
+
+            if (gender == "Male" && years >= 10 && qualification == "Post-Graduate")
+                document.getElementById("result").innerHTML = "Your Salary is=15000"
+            else if (((gender == "Male" && years >= 10 && qualification == "Graduate") || (gender == "Male" && years < 10 && qualification == "Post-Graduate")) || (gender == "Female" && years < 10 && qualification == "Post-Graduate"))
+                document.getElementById("result").innerHTML = "Your Salary is=10000"
+            else if (gender == "Male" && years < 10 && qualification == "Graduate")
+                document.getElementById("result").innerHTML = "Your Salary is=7000"
+
+            if (gender == "Female" && years >= 10 && qualification == "Post-Graduate")
+                document.getElementById("result").innerHTML = "Your Salary is=12000"
+            else if (gender == "Female" && years >= 10 && qualification == "Graduate")
+                document.getElementById("result").innerHTML = "Your Salary is=9000"
+            else if (gender == "Female" && years < 10 && qualification == "Graduate")
+                document.getElementById("result").innerHTML = "Your Salary is=6000"
+
+        }
+    </script>
+</body>
+
+</html>

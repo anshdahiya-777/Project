@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box {
+            height: 100px;
+            width: 100px;
+            border: 1px solid black;
+            float: left;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+
+    <button onclick="red()">Red</button>
+    <button onclick="green()">Green</button>
+    <button onclick="blue()">Blue</button>
+
+    <script>
+        function red() {
+            var arr = document.getElementsByClassName("box")
+
+            i = 0
+            while (i <= arr.length - 1) {
+                arr[i].style.backgroundColor="red"
+                i = i + 1
+            }
+
+        }
+
+         function green() {
+            var arr = document.getElementsByClassName("box")
+
+            i = 0
+            while (i <= arr.length - 1) {
+                arr[i].style.backgroundColor="green"
+                i = i + 1
+            }
+
+        }
+        function blue() {
+            var arr = document.getElementsByClassName("box")
+
+            i = 0
+            while (i <= arr.length - 1) {
+                arr[i].style.backgroundColor="blue"
+                i = i + 1
+            }
+        }
+    </script>
+</body>
+
+</html>

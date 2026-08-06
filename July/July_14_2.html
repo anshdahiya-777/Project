@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input placeholder="Enter Name:" type="text" id="txtName"> <br>
+    <input placeholder="Enter Phone:" type="text" id="txtPhone"> <br>
+    <input placeholder="Enter Address:" type="text" id="txtAddress"> <br>
+    <button onclick="save()">Save</button>
+    <button onclick="show()">Show</button>
+    <br>
+    <script>
+        var arr = []
+
+
+        function show() {
+            arr = JSON.parse(localStorage.getItem("first"))
+            console.log(arr)
+        }
+        function save() {
+            arr = JSON.parse(localStorage.getItem("first")) // re-load
+            if (arr == null) {
+                arr = []
+            }
+            name = document.getElementById("txtName").value
+            phone = document.getElementById("txtPhone").value
+            address = document.getElementById("txtAddress").value
+
+            var obj = {
+                Name: name,
+                Phone: phone,
+                Address: address
+            }
+
+            arr.push(obj) // json array
+
+            localStorage.setItem("first", JSON.stringify(arr))
+
+
+        }
+    </script>
+</body>
+
+</html>

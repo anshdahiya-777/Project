@@ -1,0 +1,44 @@
+<html>
+<head>
+    <title>Document</title>
+    <style>
+        #box{
+            height: 100px;
+            width: 100px;
+            border: 1px solid black;
+        }
+
+    </style>
+</head>
+
+<body>
+    <input type="text" id="txtRed" placeholder="Enter value for Red:">
+    <br>
+    <input type="text" id="txtGreen" placeholder="Enter value for Green:">
+    <br>
+    <input type="text" id="txtBlue" placeholder="Enter value for Blue:">
+    <br>
+    <button onclick="Generate()">Generate</button>
+    <br>
+    <div id="box">
+
+    </div>
+    <script>
+        
+        function Generate(){
+            var x= document.getElementById("txtRed").value
+            var y= document.getElementById("txtGreen").value
+            var z= document.getElementById("txtBlue").value
+
+            document.getElementById("box").style.backgroundColor=`rgb(${x}, ${y},${z})`
+
+            if(x >255 || y>255|| z>255){
+           alert("Please enter correct value");
+           return;
+        }
+        }
+
+    </script>
+</body>
+
+</html>

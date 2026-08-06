@@ -1,0 +1,115 @@
+<html>
+
+<head>
+    <title>Document</title>
+</head>
+
+<body id="bdy">
+    <script>
+        //   var arr=[11,22,33,44,55,66,77]
+
+        //   newArr=arr.map(function(item){
+        //      return item/2
+        //   })
+        //   console.log(newArr)
+
+        var arr = [
+            {
+                "id": 1,
+                "name": "Margherita Pizza",
+                "category": "Fast Food",
+                "price": 299,
+                "rating": 4.7,
+                "description": "Classic pizza with fresh mozzarella, tomatoes, and basil.",
+                "image": "pizza.jpg"
+            },
+            {
+                "id": 2,
+                "name": "Veg Burger",
+                "category": "Fast Food",
+                "price": 149,
+                "rating": 4.5,
+                "description": "Crispy vegetable patty with fresh lettuce and cheese.",
+                "image": "veg_burger.jpg"
+            },
+            {
+                "id": 3,
+                "name": "Pasta Alfredo",
+                "category": "Fast Food",
+                "price": 249,
+                "rating": 4.6,
+                "description": "Creamy Alfredo pasta topped with herbs.",
+                "image": "pasta_alfredo.jpg"
+            },
+            {
+                "id": 4,
+                "name": "Paneer Tikka",
+                "category": "Starter",
+                "price": 229,
+                "rating": 4.8,
+                "description": "Grilled paneer cubes marinated in Indian spices.",
+                "image": "paneer_tikka.jpg"
+            },
+            {
+                "id": 5,
+                "name": "Masala Dosa",
+                "category": "South Indian",
+                "price": 139,
+                "rating": 4.7,
+                "description": "Crispy dosa filled with spiced potato stuffing.",
+                "image": "masala_dosa.jpg"
+            },
+            {
+                "id": 6,
+                "name": "Chocolate Brownie",
+                "category": "Dessert",
+                "price": 129,
+                "rating": 4.8,
+                "description": "Warm chocolate brownie served with ice cream.",
+                "image": "chocolate_brownie.jpg"
+            },
+            {
+                "id": 7,
+                "name": "Cold Coffee",
+                "category": "Beverage",
+                "price": 119,
+                "rating": 4.6,
+                "description": "Chilled coffee blended with milk and ice cream.",
+                "image": "cold_coffee.jpg"
+            },
+            {
+                "id": 8,
+                "name": "Caesar Salad",
+                "category": "Salad",
+                "price": 199,
+                "rating": 4.4,
+                "description": "Fresh lettuce, croutons, parmesan, and Caesar dressing.",
+                "image": "caesar_salad.jpg"
+            },
+            {
+                "id": 9,
+                "name": "Mango Shake",
+                "category": "Beverage",
+                "price": 99,
+                "rating": 4.7,
+                "description": "Fresh mango blended with chilled milk.",
+                "image": "mango_shake.jpg"
+            }
+        ]
+        var newArr = arr.map(function (obj) {
+            return obj.category
+        }) // fetch all category
+
+        var obj = new Set(newArr) // remove duplicasy
+        newArr = [...obj] // convert object to array
+        newArr.forEach(function (item) {
+            var btn = document.createElement("button")
+            btn.innerHTML = item
+            document.getElementById("bdy").append(btn)
+        }) // create menu bar
+
+
+    </script>
+</body>
+
+</html>

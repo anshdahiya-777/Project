@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        img {
+            height: 100px;
+            width: 100px;
+            border: 1px solid black;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body >
+    <input onchange="set(this)" type="file" id="fileUploader">
+    <br>
+    <img src="" id="image1" id="image1" alt="">
+
+    <br>
+    <button onclick="save()">Save</button>
+    <br>
+    <table border="2">
+        <thead>
+            <th>Image</th>
+        </thead>
+        <tbody id="bdy">
+
+        </tbody>
+    </table>
+
+    <script>
+        show()
+        function show()
+        {
+            arr = JSON.parse(localStorage.getItem("first")) // re-fill
+            arr.forEach(function (path) {
+                var row = document.createElement("tr")
+                var cell = document.createElement("td")
+                var image = document.createElement("img")
+                image.src = path
+                cell.append(image)
+                row.append(cell)
+                document.getElementById("bdy").append(row)
+            })
+        }
+        var data
+        var arr = []
+        function save() {
+            arr = JSON.parse(localStorage.getItem("first")) // re-fill
+            if (arr == null) {
+                arr = []
+            }
+            arr.push(data)
+
+            localStorage.setItem("first", JSON.stringify(arr))
+            show()
+        }
+        function set(currentButton) {
+            var file = currentButton.files[0]
+            var reader = new FileReader()
+            reader.readAsDataURL(file)
+
+            reader.onload = function () {
+                data = reader.result
+                document.getElementById("image1").src = reader.result
+
+            }
+
+        }
+    </script>
+</body>
+
+</html>

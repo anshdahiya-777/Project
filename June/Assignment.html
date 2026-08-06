@@ -1,0 +1,51 @@
+<html>
+
+<head>
+    <title>Document</title>
+    <style>
+        h1 {
+            display: inline;
+            margin-right: 10px;
+        }
+button{
+    display: inline;
+    margin-left: 50px;
+}
+    </style>
+</head>
+
+<body>
+    <h1>a</h1>
+    <input id="txtOne" type="text">
+    <br>
+    <h1>b</h1>
+    <input id="txtTwo" type="text">
+    <br>
+    <h1>c</h1>
+    <input id="txtThree" type="text">
+    <br>
+    <button onclick="sum()">sum</button>
+    <button onclick="average()">average</button>
+    <br>
+    <h1>result</h1>
+    <input id="txtresult" type="text">
+    <script>
+        function sum(){
+        a=parseInt(document.getElementById("txtOne").value)
+        b=parseInt(document.getElementById("txtTwo").value)
+        c=parseInt(document.getElementById("txtThree").value)
+        z=a+b+c
+        document.getElementById("txtresult").value=z
+    }
+    function average(){
+        a=parseInt(document.getElementById("txtOne").value)
+        b=parseInt(document.getElementById("txtTwo").value)
+        c=parseInt(document.getElementById("txtThree").value)
+        z=a+b+c
+        z=z/3
+        document.getElementById("txtresult").value=z
+    }
+    </script>
+</body>
+
+</html>

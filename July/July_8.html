@@ -1,0 +1,151 @@
+<html>
+
+<head>
+    <title>Document</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <style>
+        #box {
+            height: 300px;
+            width: 40%;
+            margin: auto;
+            border: 1px solid black;
+            margin-top: 100px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        input[type="text"] {
+            width: 70%;
+            font-size: 20px;
+            margin: 10px 0px;
+        }
+
+        button {
+            font-size: 20px;
+        }
+
+        th,
+        td {
+            text-align: center;
+        }
+
+        table {
+            margin-top: 10px;
+        }
+
+        th {
+            background-color: red;
+            color: white;
+        }
+
+        td {
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="box">
+        <h2>Registration Form....</h2>
+        <input id="txtName" type="text" placeholder="Enter Name:">
+        <input id="txtPhone" type="text" placeholder="Enter Phone:">
+        <input id="txtAddress" type="text" placeholder="Enter Address:">
+        <br>
+        <button onclick="save()">Save</button>
+        <button onclick="deleteSelected()">Delete</button>
+    </div>
+    <div class="container">
+        <table class="table table-bordered">
+            <thead>
+                <th>
+                    <input id="chkAll" onclick="setReset(this)" type="checkbox">
+                    SELECT
+                </th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Operation</th> 
+            </thead>
+            <tbody id="bdy">
+
+            </tbody>
+        </table>
+    </div>
+    <script>
+
+        function setReset(currentBox) {
+            if (currentBox.checked == true) {
+                var rows = document.getElementById("bdy").getElementsByTagName("tr")
+                i = 0
+                while (i <= rows.length - 1) {
+                    rows[i].childNodes[0].childNodes[0].checked = true
+                    i = i + 1
+                }
+            }
+            else {
+                var rows = document.getElementById("bdy").getElementsByTagName("tr")
+                i = 0
+                while (i <= rows.length - 1) {
+                    rows[i].childNodes[0].childNodes[0].checked = false
+                    i = i + 1
+                }
+            }
+        }
+        function save() {
+            var name = document.getElementById("txtName").value
+            var phone = document.getElementById("txtPhone").value
+            var address = document.getElementById("txtAddress").value
+
+            var row = document.createElement("tr")
+
+            var cell = document.createElement("td")
+            var cell1 = document.createElement("td")
+            var cell2 = document.createElement("td")
+            var cell3 = document.createElement("td")
+            var cell4 = document.createElement("td")
+
+            var inpCheck = document.createElement("input")
+            inpCheck.setAttribute("type", "checkbox")
+            cell.append(inpCheck)
+
+            cell1.innerHTML = name
+            cell2.innerHTML = phone
+            cell3.innerHTML = address
+            var btnDelete = document.createElement("button")
+            btnDelete.innerHTML = "Delete"
+
+            btnDelete.setAttribute("onclick", "del(this)")
+            cell4.append(btnDelete)
+
+            row.append(cell, cell1, cell2, cell3, cell4)
+
+            document.getElementById("bdy").append(row)
+        }
+
+        function del(currentButton) {
+            var cell = currentButton.parentNode
+            var row = cell.parentNode
+            row.style.display = "none"
+        }
+        function deleteSelected() {
+
+            var rows = document.getElementById("bdy").getElementsByTagName("tr");
+
+            var i = 0;
+
+            while (i < rows.length) {
+
+                if (rows[i].childNodes[0].childNodes[0].checked == true) {
+                    rows[i].remove();
+                }
+                else {
+                    i++;
+                }
+            }
+
+            document.getElementById("chkAll").checked = false;
+        }
+    </script>
+</body>
+
+</html>

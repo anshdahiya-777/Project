@@ -1,0 +1,69 @@
+<html>
+
+<head>
+    <title>Login Page</title>
+    <style>
+        #box {
+            height: 300px;
+            width: 40%;
+            border-radius: 10px;
+            border: solid black;
+            margin: auto;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        input {
+            width: 70%;
+            padding: 8px;
+            font-size: 20px;
+            margin: 10px 0px;
+        }
+
+        button {
+            font-size: 18px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="box" >
+
+        <h2>Login Panel</h2>
+        <input id="txtId" type="text" placeholder="Enter Id:">
+         <input id="txtPwd" type="text" placeholder="Enter Password:">
+        <br>
+        <button onclick="login()">Login</button>
+        <button>Reset</button>
+
+        <h2 id="result"></h2>
+        <h2 id="balance"></h2>
+    </div>
+    <script>
+        turn = 3;
+        function login() {
+            var id = document.getElementById("txtId").value
+            var password = document.getElementById("txtPwd").value
+
+            if (id == "Ram") {
+                if (password == "1234") {
+
+                }
+                else {
+                    turn--;
+                    document.getElementById("result").innerHTML = "Wrong Password";
+                    document.getElementById("balance").innerHTML = "You have " + turn + "attempt left.";
+                }
+            }
+            else {
+                turn--;
+                document.getElementById("result").innerHTML = "Wrong User Id";
+                document.getElementById("balance").innerHTML = "You have " + turn + "attempt left.";
+            }
+        }
+
+    </script>
+</body>
+
+</html>

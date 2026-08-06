@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <table border="2">
+        <thead>
+            <th>Id</th>
+            <th>Title</th>
+            <th>Body</th>
+        </thead>
+        <tbody id="bdy">
+
+        </tbody>
+    </table>
+    <script>
+        var request = new XMLHttpRequest()  // class  object
+        request.open("GET", "https://jsonplaceholder.typicode.com/photos")
+        request.send()
+
+        request.onload = function () {
+            var arr = JSON.parse(request.response)
+            arr.forEach(function (obj) {
+                console.log(obj)
+                // showTable(obj)
+            })
+
+            
+
+        }
+
+
+        function showTable(obj) {
+            var row = document.createElement("tr")
+            var cell1 = document.createElement("td")
+            var cell2 = document.createElement("td")
+            var cell3 = document.createElement("td")
+
+            cell1.innerHTML = obj.id
+            cell2.innerHTML = obj.title
+            cell3.innerHTML = obj.body
+
+            row.append(cell1, cell2, cell3)
+            document.getElementById("bdy").append(row)
+        }
+    </script>
+</body>
+
+</html>

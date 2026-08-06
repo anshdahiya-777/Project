@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Role-Based Management System</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .page {
+            display: none;
+            max-width: 800px;
+            margin: 30px auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .active {
+            display: block;
+        }
+
+        h2,
+        h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        button.btn-danger {
+            background-color: #dc3545;
+        }
+
+        button.btn-danger:hover {
+            background-color: #a71d2a;
+        }
+
+        button.btn-warning {
+            background-color: #ffc107;
+            color: #212529;
+        }
+
+        button.btn-warning:hover {
+            background-color: #d39e00;
+        }
+
+        button.btn-success {
+            background-color: #28a745;
+        }
+
+        button.btn-success:hover {
+            background-color: #1e7e34;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 9px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .radio-group {
+            margin: 15px 0;
+        }
+
+        .radio-group label {
+            display: inline;
+            font-weight: normal;
+            margin-right: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #ddd;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .product-img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .status-1 {
+            background-color: #28a745;
+        }
+
+        .status-0 {
+            background-color: #ffc107;
+            color: #212529;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAGE 1: Home Choice Page -->
+    <div id="pageHome" class="page active">
+        <h2 style="text-align: center;">Welcome to System Portal</h2>
+        <p style="text-align: center;">Please select your role to proceed to login:</p>
+        <div class="btn-group">
+            <button onclick="goToLogin('Admin')">Admin Login</button>
+            <button onclick="goToLogin('Manager')">Manager Login</button>
+        </div>
+    </div>
+
+    <!-- PAGE 2: Unified Login Page -->
+    <div id="pageLogin" class="page">
+        <h2>Login Panel</h2>
+        <div class="form-group">
+            <label>User ID</label>
+            <input type="text" id="txtId" placeholder="Enter ID">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="txtPassword" placeholder="Enter Password">
+        </div>
+        <div class="radio-group">
+            <label><strong>Login As:</strong></label>
+            <input type="radio" id="roleAdmin" name="userType" value="Admin">
+            <label for="roleAdmin">Admin</label>
+            <input type="radio" id="roleManager" name="userType" value="Manager">
+            <label for="roleManager">Manager</label>
+        </div>
+        <div class="btn-group" style="justify-content: flex-start;">
+            <button onclick="login()">Login</button>
+            <button class="btn-danger" onclick="showPage('pageHome')">Back</button>
+        </div>
+    </div>
+
+    <!-- PAGE 3: Admin Dashboard -->
+    <div id="pageAdmin" class="page">
+        <div class="nav-header">
+            <h2>Admin Dashboard</h2>
+            <button class="btn-danger" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="btn-group" style="justify-content: flex-start; margin-bottom: 20px;">
+            <button onclick="showAdminSection('uploadProduct')">Upload Product</button>
+            <button onclick="showPage('pageCreateManager')">Create Manager</button>
+        </div>
+
+        <!-- Section: Upload Product Form -->
+        <div id="secUploadProduct">
+            <h3 id="productFormTitle">Add New Product</h3>
+            <input type="hidden" id="editProductId">
+            <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" id="prodName" placeholder="Enter Product Name">
+            </div>
+            <div class="form-group">
+                <label>Price</label>
+                <input type="number" id="prodPrice" placeholder="Enter Price">
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <input type="text" id="prodCategory" placeholder="Enter Category">
+            </div>
+            <div class="form-group">
+                <label>Image URL</label>
+                <input type="text" id="prodImage" placeholder="Enter Image URL (e.g., https://via.placeholder.com/150)">
+            </div>
+            <button id="btnSaveProduct" onclick="saveProduct()">Save Product</button>
+            <button id="btnCancelProduct" class="btn-warning" style="display:none;" onclick="resetProductForm()">Cancel
+                Edit</button>
+
+            <!-- Product Data Table -->
+            <h3>Product List</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Category</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tblProducts"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- PAGE 4: Create / Manage Managers -->
+    <div id="pageCreateManager" class="page">
+        <div class="nav-header">
+            <h2>Manager Administration</h2>
+            <button onclick="showPage('pageAdmin')">Back to Admin Panel</button>
+        </div>
+
+        <h3 id="managerFormTitle">Create Manager Account</h3>
+        <input type="hidden" id="editManagerId">
+        <div class="form-group">
+            <label>Manager Name</label>
+            <input type="text" id="mgrName" placeholder="Enter Name">
+        </div>
+        <div class="form-group">
+            <label>Manager ID</label>
+            <input type="text" id="mgrId" placeholder="Enter ID">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="mgrPassword" placeholder="Enter Password">
+        </div>
+        <div class="form-group">
+            <label>Verification Status</label>
+            <select id="mgrStatus">
+                <option value="0">0 - Unverified (Cannot Login)</option>
+                <option value="1">1 - Verified (Can Login)</option>
+            </select>
+        </div>
+        <button id="btnSaveManager" onclick="saveManager()">Save Manager</button>
+        <button id="btnCancelManager" class="btn-warning" style="display:none;" onclick="resetManagerForm()">Cancel
+            Edit</button>
+
+        <!-- Manager Data Table -->
+        <h3>Registered Managers</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="tblManagers"></tbody>
+        </table>
+    </div>
+
+    <!-- PAGE 5: Manager Dashboard -->
+    <div id="pageManager" class="page">
+        <div class="nav-header">
+            <h2 id="welcomeManager">Manager Dashboard</h2>
+            <button class="btn-danger" onclick="logout()">Logout</button>
+        </div>
+        <p>Welcome! You have successfully logged in as an authorized manager.</p>
+        <h3>View System Products</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Category</th>
+                </tr>
+            </thead>
+            <tbody id="tblManagerProducts"></tbody>
+        </table>
+    </div>
+
+    <script>
+        // --- 1. INITIALIZATION & DATA STORAGE ---
+        function initStorage() {
+            // Default Admin account if none exists
+            if (!localStorage.getItem("users")) {
+                var defaultUsers = [
+                    { id: "1", name: "System Admin", password: "123", type: "Admin", status: 1 }
+                ];
+                localStorage.setItem("users", JSON.stringify(defaultUsers));
+            }
+            if (!localStorage.getItem("products")) {
+                localStorage.setItem("products", JSON.stringify([]));
+            }
+        }
+        initStorage();
+
+        // --- 2. NAVIGATION LOGIC ---
+        function showPage(pageId) {
+            var pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+
+            // Refresh dynamic tables on display
+            if (pageId === 'pageAdmin') {
+                renderProductsTable();
+            } else if (pageId === 'pageCreateManager') {
+                renderManagersTable();
+            } else if (pageId === 'pageManager') {
+                renderManagerProductsTable();
+            }
+        }
+
+        function goToLogin(role) {
+            showPage('pageLogin');
+            if (role === 'Admin') {
+                document.getElementById('roleAdmin').checked = true;
+            } else {
+                document.getElementById('roleManager').checked = true;
+            }
+        }
+
+        function logout() {
+            document.getElementById('txtId').value = '';
+            document.getElementById('txtPassword').value = '';
+            showPage('pageHome');
+        }
+
+        // --- 3. AUTHENTICATION LOGIC ---
+        function login() {
+            var id = document.getElementById("txtId").value.trim();
+            var password = document.getElementById("txtPassword").value.trim();
+            var selectedType = document.querySelector('input[name="userType"]:checked');
+
+            if (id === "" || password === "") {
+                alert("Please fill in both ID and Password.");
+                return;
+            }
+            if (!selectedType) {
+                alert("Please select a User Type (Admin or Manager).");
+                return;
+            }
+
+            var users = JSON.parse(localStorage.getItem("users")) || [];
+            var userRole = selectedType.value;
+
+            // Search for matching user record
+            var user = users.find(u => u.id == id && u.password == password && u.type == userRole);
+
+            if (user) {
+                if (user.type === "Manager") {
+                    // Check verification status for Managers
+                    if (parseInt(user.status) !== 1) {
+                        alert("Login Failed: Your account is not verified yet (Status = 0). Please contact Admin.");
+                        return;
+                    }
+                    document.getElementById('welcomeManager').innerText = "Manager Dashboard (" + user.name + ")";
+                    showPage('pageManager');
+                } else if (user.type === "Admin") {
+                    showPage('pageAdmin');
+                }
+            } else {
+                alert("Invalid ID, Password, or Selected User Type.");
+            }
+        }
+
+        // --- 4. PRODUCT MANAGEMENT (ADMIN) ---
+        function saveProduct() {
+            var editId = document.getElementById('editProductId').value;
+            var name = document.getElementById('prodName').value.trim();
+            var price = document.getElementById('prodPrice').value.trim();
+            var category = document.getElementById('prodCategory').value.trim();
+            var image = document.getElementById('prodImage').value.trim();
+
+            if (!name || !price || !category) {
+                alert("Please complete Name, Price, and Category fields.");
+                return;
+            }
+
+            var products = JSON.parse(localStorage.getItem("products")) || [];
+
+            if (editId) {
+                // Update existing product
+                var index = products.findIndex(p => p.id == editId);
+                if (index !== -1) {
+                    products[index] = { id: parseInt(editId), name, price, category, image };
+                }
+            } else {
+                // Add new product
+                var newProduct = {
+                    id: Date.now(), // Unique ID generation
+                    name: name,
+                    price: price,
+                    category: category,
+                    image: image || 'https://via.placeholder.com/150'
+                };
+                products.push(newProduct);
+            }
+
+            localStorage.setItem("products", JSON.stringify(products));
+            resetProductForm();
+            renderProductsTable();
+        }
+
+        function renderProductsTable() {
+            var products = JSON.parse(localStorage.getItem("products")) || [];
+            var tbody = document.getElementById('tblProducts');
+            tbody.innerHTML = '';
+
+            products.forEach(p => {
+                var tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${p.id}</td>
+                    <td><img src="${p.image}" class="product-img" alt="Product Image" onerror="this.src='https://via.placeholder.com/150'"></td>
+                    <td>${p.name}</td>
+                    <td>$${p.price}</td>
+                    <td>${p.category}</td>
+                    <td>
+                        <button class="btn-warning" onclick="editProduct(${p.id})">Edit</button>
+                        <button class="btn-danger" onclick="deleteProduct(${p.id})">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function editProduct(id) {
+            var products = JSON.parse(localStorage.getItem("products")) || [];
+            var prod = products.find(p => p.id == id);
+            if (prod) {
+                document.getElementById('editProductId').value = prod.id;
+                document.getElementById('prodName').value = prod.name;
+                document.getElementById('prodPrice').value = prod.price;
+                document.getElementById('prodCategory').value = prod.category;
+                document.getElementById('prodImage').value = prod.image;
+
+                document.getElementById('productFormTitle').innerText = "Edit Product";
+                document.getElementById('btnSaveProduct').innerText = "Update Product";
+                document.getElementById('btnCancelProduct').style.display = "inline-block";
+            }
+        }
+
+        function deleteProduct(id) {
+            if (confirm("Are you sure you want to delete this product?")) {
+                var products = JSON.parse(localStorage.getItem("products")) || [];
+                products = products.filter(p => p.id != id);
+                localStorage.setItem("products", JSON.stringify(products));
+                renderProductsTable();
+            }
+        }
+
+        function resetProductForm() {
+            document.getElementById('editProductId').value = '';
+            document.getElementById('prodName').value = '';
+            document.getElementById('prodPrice').value = '';
+            document.getElementById('prodCategory').value = '';
+            document.getElementById('prodImage').value = '';
+
+            document.getElementById('productFormTitle').innerText = "Add New Product";
+            document.getElementById('btnSaveProduct').innerText = "Save Product";
+            document.getElementById('btnCancelProduct').style.display = "none";
+        }
+
+        // --- 5. MANAGER MANAGEMENT (ADMIN) ---
+        function saveManager() {
+            var editId = document.getElementById('editManagerId').value;
+            var name = document.getElementById('mgrName').value.trim();
+            var id = document.getElementById('mgrId').value.trim();
+            var password = document.getElementById('mgrPassword').value.trim();
+            var status = parseInt(document.getElementById('mgrStatus').value);
+
+            if (!name || !id || !password) {
+                alert("Please fill in Name, ID, and Password.");
+                return;
+            }
+
+            var users = JSON.parse(localStorage.getItem("users")) || [];
+
+            if (editId) {
+                // Editing existing record
+                var index = users.findIndex(u => u.id == editId && u.type === 'Manager');
+                if (index !== -1) {
+                    users[index].name = name;
+                    users[index].id = id;
+                    users[index].password = password;
+                    users[index].status = status;
+                }
+            } else {
+                // Check if user ID already exists
+                var exists = users.some(u => u.id == id);
+                if (exists) {
+                    alert("This User ID is already taken. Choose another.");
+                    return;
+                }
+
+                var newManager = {
+                    id: id,
+                    name: name,
+                    password: password,
+                    type: "Manager",
+                    status: status
+                };
+                users.push(newManager);
+            }
+
+            localStorage.setItem("users", JSON.stringify(users));
+            resetManagerForm();
+            renderManagersTable();
+        }
+
+        function renderManagersTable() {
+            var users = JSON.parse(localStorage.getItem("users")) || [];
+            var managers = users.filter(u => u.type === 'Manager');
+            var tbody = document.getElementById('tblManagers');
+            tbody.innerHTML = '';
+
+            managers.forEach(m => {
+                var isVerified = parseInt(m.status) === 1;
+                var tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${m.id}</td>
+                    <td>${m.name}</td>
+                    <td>
+                        <span class="status-badge ${isVerified ? 'status-1' : 'status-0'}">
+                            ${isVerified ? '1 - Verified' : '0 - Unverified'}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn-success" onclick="toggleManagerStatus('${m.id}')">
+                            ${isVerified ? 'Mark Unverified' : 'Verify (Set 1)'}
+                        </button>
+                        <button class="btn-warning" onclick="editManager('${m.id}')">Edit</button>
+                        <button class="btn-danger" onclick="deleteManager('${m.id}')">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function toggleManagerStatus(id) {
+            var users = JSON.parse(localStorage.getItem("users")) || [];
+            var user = users.find(u => u.id == id && u.type === 'Manager');
+            if (user) {
+                user.status = user.status === 1 ? 0 : 1;
+                localStorage.setItem("users", JSON.stringify(users));
+                renderManagersTable();
+            }
+        }
+
+        function editManager(id) {
+            var users = JSON.parse(localStorage.getItem("users")) || [];
+            var mgr = users.find(u => u.id == id && u.type === 'Manager');
+            if (mgr) {
+                document.getElementById('editManagerId').value = mgr.id;
+                document.getElementById('mgrName').value = mgr.name;
+                document.getElementById('mgrId').value = mgr.id;
+                document.getElementById('mgrPassword').value = mgr.password;
+                document.getElementById('mgrStatus').value = mgr.status;
+
+                document.getElementById('managerFormTitle').innerText = "Edit Manager Account";
+                document.getElementById('btnSaveManager').innerText = "Update Manager";
+                document.getElementById('btnCancelManager').style.display = "inline-block";
+            }
+        }
+
+        function deleteManager(id) {
+            if (confirm("Are you sure you want to delete this manager?")) {
+                var users = JSON.parse(localStorage.getItem("users")) || [];
+                users = users.filter(u => !(u.id == id && u.type === 'Manager'));
+                localStorage.setItem("users", JSON.stringify(users));
+                renderManagersTable();
+            }
+        }
+
+        function resetManagerForm() {
+            document.getElementById('editManagerId').value = '';
+            document.getElementById('mgrName').value = '';
+            document.getElementById('mgrId').value = '';
+            document.getElementById('mgrPassword').value = '';
+            document.getElementById('mgrStatus').value = 0;
+
+            document.getElementById('managerFormTitle').innerText = "Create Manager Account";
+            document.getElementById('btnSaveManager').innerText = "Save Manager";
+            document.getElementById('btnCancelManager').style.display = "none";
+        }
+
+        // --- 6. MANAGER DISPLAY VIEW ---
+        function renderManagerProductsTable() {
+            var products = JSON.parse(localStorage.getItem("products")) || [];
+            var tbody = document.getElementById('tblManagerProducts');
+            tbody.innerHTML = '';
+
+            if (products.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4">No products available.</td></tr>`;
+                return;
+            }
+
+            products.forEach(p => {
+                var tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><img src="${p.image}" class="product-img" alt="Product Image" onerror="this.src='https://via.placeholder.com/150'"></td>
+                    <td>${p.name}</td>
+                    <td>$${p.price}</td>
+                    <td>${p.category}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+    </script>
+</body>
+
+</html>

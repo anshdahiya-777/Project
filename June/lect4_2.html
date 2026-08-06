@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #box {
+            height: 200px;
+            width: 40%;
+            margin: auto;
+            border: 1px solid black;
+            margin-top: 100px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 5px 5px 5px 5px;
+        }
+
+        input[type="text"] {
+            width: 70%;
+            margin: 10px 0px;
+            padding: 5px;
+            font-size: 20px;
+        }
+        #image1
+        {
+            height: 100px;
+            position: relative;
+            left: 550px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <img id="image1" src="images/loading.gif" alt="">
+    <div id="box">
+        <h2>Character Counter.... </h2>
+        <input onkeyup="set()" id="txtData" type="text"> <br>
+
+        <h1 id="result"></h1>
+        <h2 id="counter"></h2>
+    </div>
+    <script>
+        count=3
+        function set() {
+            var st = document.getElementById("txtData").value
+            document.getElementById("result").innerHTML = st.length
+
+            if (st.length > 10)
+                document.getElementById("result").style.color = "orange"
+            if (st.length > 20)
+                document.getElementById("result").style.color = "green"
+            if (st.length > 30)
+                document.getElementById("result").style.color = "red"
+            if (st.length > 40) {
+                document.getElementById("box").style.display = "None"
+                 
+                document.getElementById("image1").style.display = "block"
+                setTimeout(reset, 3000)
+            }
+        }
+
+        function reset() {
+            document.getElementById("box").style.display = "block"
+            document.getElementById("image1").style.display = "None"
+            document.getElementById("txtData").value=""
+            document.getElementById("result").innerHTML="0"
+        }
+        // console.log(st.toUpperCase())
+    </script>
+</body>
+
+</html>

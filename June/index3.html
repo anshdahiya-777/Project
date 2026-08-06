@@ -1,0 +1,39 @@
+<html lang="en">
+<head>
+    <style>
+        body{
+            background-size: cover;
+            background-repeat: no-repeat;
+            height: 100vh;
+        }
+    </style>
+</head>
+
+<body id="bdy">
+
+<script>
+
+green();
+
+function red(){
+    document.getElementById("bdy").style.backgroundImage =
+        "url('images 1.jpg')";
+    setTimeout(green,1000);
+}
+
+function green(){
+    document.getElementById("bdy").style.backgroundImage =
+        "url('images 2.jpg')";
+    setTimeout(blue,1000);
+}
+
+function blue(){
+    document.getElementById("bdy").style.backgroundImage =
+        "url('images 3.jpg')";
+    setTimeout(red,1000);
+}
+
+</script>
+
+</body>
+</html>

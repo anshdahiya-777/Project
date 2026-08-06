@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Students Table</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+            text-align: center;
+        }
+
+        table {
+            width: 80%;
+            margin: auto;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: green;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .highlight {
+            background-color: red !important;
+        }
+
+        #buttons {
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 8px 18px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Student Details</h2>
+
+    <div id="buttons"></div>
+
+    <table id="tbl">
+
+        <tr>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Class</th>
+            <th>English</th>
+            <th>Maths</th>
+            <th>Science</th>
+            <th>Total</th>
+        </tr>
+
+        <tr>
+            <td>101</td>
+            <td>Amit</td>
+            <td>10</td>
+            <td>85</td>
+            <td>90</td>
+            <td>88</td>
+            <td>263</td>
+        </tr>
+
+        <tr>
+            <td>102</td>
+            <td>Priya</td>
+            <td>10</td>
+            <td>92</td>
+            <td>95</td>
+            <td>89</td>
+            <td>276</td>
+        </tr>
+
+        <tr>
+            <td>103</td>
+            <td>Rahul</td>
+            <td>10</td>
+            <td>78</td>
+            <td>82</td>
+            <td>80</td>
+            <td>240</td>
+        </tr>
+
+        <tr>
+            <td>104</td>
+            <td>Sneha</td>
+            <td>10</td>
+            <td>88</td>
+            <td>91</td>
+            <td>90</td>
+            <td>269</td>
+        </tr>
+
+        <tr>
+            <td>105</td>
+            <td>Karan</td>
+            <td>10</td>
+            <td>75</td>
+            <td>79</td>
+            <td>81</td>
+            <td>235</td>
+        </tr>
+
+    </table>
+
+   <script>
+
+    var rows = document.getElementById("tbl").getElementsByTagName("tr");
+    var btnDiv = document.getElementById("buttons");
+
+    var i = 1;
+
+    while (i < rows.length) {
+
+        var btn = document.createElement("button");
+        btn.innerHTML = rows[i].cells[1].innerHTML;
+
+        btn.onclick = (function (index) {
+
+            return function () {
+
+                var j = 1;
+
+                // Remove highlight from every row
+                while (j < rows.length) {
+                    rows[j].style.backgroundColor = "";
+                    j = j + 1;
+                }
+
+                // Highlight selected row
+                rows[index].style.backgroundColor = "red";
+
+            };
+
+        })(i);
+
+        btnDiv.appendChild(btn);
+
+        i = i + 1;
+    }
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+<html>
+    <head> 
+        <title>My First Page</title> 
+    </head>
+    <body>
+        <h1 id = "i1">Ansh Dahiya </h1>
+        <h1 id = "i2">Nancy Dahiya </h1>
+        <h1 id = "i3">Sudesh Dahiya</h1>
+        <button onclick ="fun()"> Change</button>
+        <button onclick="set()"> Reset </button>
+        <button onclick = "red()"> Red </button>
+        <button onclick = "green()"> Green</button>
+        <script>
+function red(){
+    document.getElementById("i1").style.backgroundColor = "red"
+    document.getElementById("i2").style.backgroundColor = "red"
+    document.getElementById("i3").style.backgroundColor = "red"
+}
+function green(){
+    document.getElementById("i1").style.backgroundColor = "green"
+    document.getElementById("i2").style.backgroundColor = "green"
+    document.getElementById("i3").style.backgroundColor = "green"
+}
+function fun(){
+    document.getElementById("i1").innerHTML = "Kanha"
+    document.getElementById("i2").innerHTML = "Kanha"
+    document.getElementById("i3").innerHTML = "Kanha"
+}
+function set(){
+    document.getElementById("i1").innerHTML = "Ansh Dahiya"
+    document.getElementById("i2").innerHTML = "Nancy Dahiya"
+    document.getElementById("i3").innerHTML = "Sudesh Dahiya"
+}
+function get(){
+    alert("hi i am in get function")
+}
+
+        </script>
+    </body>
+</html>

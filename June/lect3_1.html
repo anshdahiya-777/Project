@@ -1,0 +1,46 @@
+<html>
+
+<head>
+    <title>Document</title>
+</head>
+
+<body>
+    <input id="txtOne" type="text">
+    <br>
+    <input id="txtTwo" type="text">
+    <br>
+    <button onclick="sum()">sum</button>
+    <button onclick="sub()">sub</button>
+    <button onclick="div()">div</button>
+    <button onclick="multiplication()">multiplication</button>
+<br>
+<input id="txtResult"type="text">
+<script>
+    function sum(){
+        x=parseInt(document.getElementById("txtOne").value)
+        y=parseInt(document.getElementById("txtTwo").value)
+        z=x+y
+        document.getElementById("txtResult").value=z
+    }
+    function sub(){
+        x=parseInt(document.getElementById("txtOne").value)
+        y=parseInt(document.getElementById("txtTwo").value)
+        z=x-y
+        document.getElementById("txtResult").value=z
+    }
+    function div(){
+        x=parseInt(document.getElementById("txtOne").value)
+        y=parseInt(document.getElementById("txtTwo").value)
+        z=x/y
+        document.getElementById("txtResult").value=z
+    }
+    function multiplication(){
+        x=parseInt(document.getElementById("txtOne").value)
+        y=parseInt(document.getElementById("txtTwo").value)
+        z=x*y
+        document.getElementById("txtResult").value=z
+    }
+</script>
+</body>
+
+</html>

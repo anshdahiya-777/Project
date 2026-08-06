@@ -1,0 +1,30 @@
+<html>
+<head>
+    <title>Document</title>
+</head>
+<body id="bdy">
+    <button onclick="create()">Create</button> <br>
+    <br>
+    <script>
+        function create()
+        {
+           var box= document.createElement("div")
+           box.style.height="200px"
+           box.style.width="200px"
+           box.style.border="1px solid black"
+           box.style.float="left"
+           box.style.margin="10px"
+
+          
+            var img = document.createElement("img");
+            img.src = "images 1.jpg";
+            img.style.width = "100%";
+            img.style.height = "100%";
+
+            box.append(img);
+
+           document.getElementById("bdy").append(box)
+        }
+    </script>
+</body>
+</html>

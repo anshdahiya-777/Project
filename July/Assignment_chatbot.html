@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WhatsApp Search</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#ece5dd;
+        }
+
+        #chatbox{
+            width:350px;
+            margin:auto;
+            background:white;
+            border:1px solid gray;
+        }
+
+        input{
+            width:95%;
+            padding:10px;
+            font-size:18px;
+            margin:0px;
+        }
+
+        .contact{
+            display:flex;
+            align-items:center;
+            padding:10px;
+            border-bottom:1px solid #ddd;
+        }
+
+        .contact img{
+            width:50px;
+            height:50px;
+            border-radius:50%;
+            margin-right:15px;
+        }
+
+        .name{
+            font-size:18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="chatbox">
+
+<input type="text" id="txtSearch" onkeyup="search()" placeholder="Search">
+
+<div id="contacts">
+
+<div class="contact">
+<img src="https://i.pravatar.cc/50?img=1">
+<div class="name">Amit</div>
+</div>
+
+<div class="contact">
+<img src="https://i.pravatar.cc/50?img=2">
+<div class="name">Priya</div>
+</div>
+
+<div class="contact">
+<img src="https://i.pravatar.cc/50?img=3">
+<div class="name">Rahul</div>
+</div>
+
+<div class="contact">
+<img src="https://i.pravatar.cc/50?img=4">
+<div class="name">Sneha</div>
+</div>
+
+<div class="contact">
+<img src="https://i.pravatar.cc/50?img=5">
+<div class="name">Karan</div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+var parent=document.getElementById("contacts");
+var original=[];
+
+var items=parent.children;
+
+var i=0;
+while(i<items.length){
+    original.push(items[i]);
+    i++;
+}
+
+function search(){
+
+    var text=document.getElementById("txtSearch").value.toLowerCase();
+
+    var matched=[];
+    var unmatched=[];
+
+    var i=0;
+
+    while(i<original.length){
+
+        var name=original[i].getElementsByClassName("name")[0].innerHTML.toLowerCase();
+
+        if(name.indexOf(text)>=0){
+            matched.push(original[i]);
+        }
+        else{
+            unmatched.push(original[i]);
+        }
+
+        i++;
+    }
+
+    parent.innerHTML="";
+
+    var i=0;
+    while(i<matched.length){
+        parent.appendChild(matched[i]);
+        matched[i].style.display="flex";
+        i++;
+    }
+
+    var i=0;
+    while(i<unmatched.length){
+
+        if(text==""){
+            unmatched[i].style.display="flex";
+            parent.appendChild(unmatched[i]);
+        }
+        else{
+            unmatched[i].style.display="none";
+            parent.appendChild(unmatched[i]);
+        }
+
+        i++;
+    }
+
+}
+
+</script>
+
+</body>
+</html>

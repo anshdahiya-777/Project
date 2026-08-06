@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body id = "bdy">
+    <button onClick= "red()"> red</button>
+    <button onClick= "green()"> green</button>
+    <button onClick= "blue()"> blue</button>
+    <script>
+        green()
+        function red (){
+            document.getElementById("bdy").style.backgroundColor="red"
+            setTimeout(green,1000)
+        }
+        function green (){
+            document.getElementById("bdy").style.backgroundColor="green"
+            setTimeout(blue,1000)
+        }
+        function blue (){
+        document.getElementById("bdy").style.backgroundColor="blue"
+            setTimeout(red,1000)
+        }
+    </script>
+    
+</body>
+</html>

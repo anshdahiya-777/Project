@@ -1,0 +1,20 @@
+<html>
+    <head>
+        <title>Document</title>
+    </head>
+    <body id="bdy">
+        <input type="text"id="txtName">
+        <button onclick="create()">create</button>
+        <br>
+
+        <script>
+            function create(){
+                var x=document.getElementById("txtName").value
+                var h1=document.createElement("h1")
+                h1.innerHTML=x
+
+                document.getElementById("bdy").append(h1)
+            }
+        </script>
+    </body>
+</html>

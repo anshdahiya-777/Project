@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Login System</title>
+
+    <style>
+        #box {
+            height: 400px;
+            width: 500px;
+            border: 2px solid black;
+            margin: 50px auto;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        button {
+            padding: 12px 35px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        #loginPanel {
+            height: 400px;
+            width: 400px;
+            border: 2px solid black;
+            margin: 50px auto;
+            padding: 30px;
+            box-sizing: border-box;
+
+            display: none;
+        }
+
+        #loginPanel input[type="text"],
+        #loginPanel input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+
+        .radioBox {
+            margin: 15px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="box">
+        <button onclick="manager()">Manager</button>
+        <button onclick="admin()">Admin</button>
+    </div>
+
+    <div id="loginPanel">
+
+        <h2>Login Panel</h2>
+
+        <label>ID</label>
+        <input type="text" id="txtId" placeholder="Enter ID">
+
+        <label>Password</label>
+        <input type="password" id="txtPassword" placeholder="Enter Password">
+
+        <div class="radioBox">
+            <input type="radio" name="userType" value="Admin">
+            Admin
+            <input type="radio" name="userType" value="Manager">
+            Manager
+        </div>
+        <button onclick="login()">Login</button>
+    </div>
+    <script>
+        // Object ko array kk andar rakhvaya 
+        var arr = [
+            {
+                id: 1,
+                password: 19,
+                type: "Admin"
+            }
+        ];
+        // Array ko LocalStorage mae store krvaya
+        localStorage.setItem("users", JSON.stringify(arr));
+        function admin() {
+            document.getElementById("box").style.display = "none";
+            document.getElementById("loginPanel").style.display = "block";
+        }
+
+        function manager() {
+            document.getElementById("box").style.display = "none";
+            document.getElementById("loginPanel").style.display = "block";
+        }
+        function login() {
+
+            var id = document.getElementById("txtId").value;
+            var password = document.getElementById("txtPassword").value;
+            var userType = document.querySelector(
+                'input[name="userType"]:checked'
+            );
+
+            if (id == "" || password == "") {
+                alert("Please enter ID and Password");
+                return;
+            }
+
+            if (userType == null) {
+                alert("Please select Admin or Manager");
+                return;
+            }
+            // LocalStorage sae data lenna kk liya
+            var users = JSON.parse(localStorage.getItem("users"));
+
+            //  login check here
+            var found = false;
+            var i = 0;
+            while (i < users.length) {
+                if (
+                    users[i].id == id &&
+                    users[i].password == password &&
+                    users[i].type == userType.value
+                ) {
+                    found = true;
+                    break;
+                }
+                i++;
+            }
+            if (found == true) {
+                alert("Login Successful");
+            } else {
+                alert("Invalid ID, Password or User Type");
+            }
+        }
+    </script>
+
+</body>
+
+</html>

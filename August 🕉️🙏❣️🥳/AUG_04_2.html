@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function A(callback) {
+            setTimeout(function () {
+                console.log("we are in fucntion A")
+                callback()
+            }, 1000)
+
+        }
+        function B() {
+            console.log("we are in fucntion B")
+        }
+
+        function C() {
+            console.log("we are in fucntion C")
+        }
+
+        A(C)  // callback function (when function pass as a argument)
+        /*
+            Java script Asynchronization, 
+                its Handling method 
+                    a) calllback
+                    b) promises
+                    c) async await
+        */
+    </script>
+</body>
+
+</html>

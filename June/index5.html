@@ -1,0 +1,57 @@
+
+<html>
+<head>
+   
+    <title>Document</title>
+    <style>
+      body{
+        margin: 0px;
+      }
+      #bdy{
+        height: 500px;
+        width: 100%;
+        background-size: cover;
+      }
+      #row
+      {
+        text-align: center;
+         position: relative;
+         bottom: 100px;
+      }
+      
+    </style>
+</head>
+<body>
+    <div  id="bdy">
+
+    </div>
+    <div id="row">
+        <input name="ansh" type="radio" id="i">
+        <input name="ansh" type="radio" id="ii">
+        <input name="ansh" type="radio" id="iii">
+    </div>
+
+    <script>
+
+        green()
+
+          function red(){
+            document.getElementById("bdy").style.backgroundImage="url('images 1.jpg')"
+            document.getElementById("i").checked=true
+             
+            setTimeout(green,1000)
+          }
+          function green(){
+            document.getElementById("bdy").style.backgroundImage="url('images 2.jpg')"
+           document.getElementById("ii").checked=true
+              setTimeout(blue,1000)
+          }
+          function blue(){
+            document.getElementById("bdy").style.backgroundImage="url('images 3.jpg')"
+           document.getElementById("iii").checked=true
+             setTimeout(red,1000)
+          }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input placeholder="Enter Name:" type="text" id="txtName"> <br>
+    <input placeholder="Enter Phone:" type="text" id="txtPhone"> <br>
+    <input placeholder="Enter Address:" type="text" id="txtAddress"> <br>
+    <button onclick="save()">Save</button>
+    <button onclick="show()">Show</button>
+    <button onclick="update()">Update</button>
+    <button onclick="deleteSelected()">Delete</button>
+    <br>
+    <br>
+    <table border=2>
+        <thead>
+            <th> <input id="chkAll" onclick="setReset(this)" type="checkbox">
+                SELECT
+            </th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Operations</th>
+        </thead>
+        <tbody id="bdy">
+
+        </tbody>
+    </table>
+    <br>
+    <script>
+        var arr = []
+        var editIndex = -1 // no row is selected for editingg
+        show()
+        function setReset(currentBox) { // to select all 
+            if (currentBox.checked == true) {
+                var rows = document.getElementById("bdy").getElementsByTagName("tr")
+                i = 0
+                while (i <= rows.length - 1) {
+                    rows[i].childNodes[0].childNodes[0].checked = true
+                    i = i + 1
+                }
+            }
+            else {
+                var rows = document.getElementById("bdy").getElementsByTagName("tr")
+                i = 0
+                while (i <= rows.length - 1) {
+                    rows[i].childNodes[0].childNodes[0].checked = false
+                    i = i + 1
+                }
+            }
+        }
+
+        function show() {
+            document.getElementById("bdy").innerHTML = '' // Table Reset
+            arr = JSON.parse(localStorage.getItem("first"))
+            arr.forEach(function (obj, index) {
+                var row = document.createElement("tr")
+                var cell0 = document.createElement("td")
+                var chk = document.createElement("input")
+                chk.type = "checkbox"
+                cell0.appendChild(chk)
+                var cell1 = document.createElement("td")
+                var cell2 = document.createElement("td")
+                var cell3 = document.createElement("td")
+                var cell4 = document.createElement("td")
+
+                cell1.innerHTML = obj.Name
+                cell2.innerHTML = obj.Phone
+                cell3.innerHTML = obj.Address
+
+                var btnDelete = document.createElement("button")
+                btnDelete.innerHTML = "Delete"
+                btnDelete.setAttribute("onclick", "del(" + index + ")")
+
+                var btnEdit = document.createElement("button")
+                btnEdit.innerHTML = "Edit"
+                btnEdit.setAttribute("onclick", "edit(" + index + ")")
+                cell4.append(btnDelete, btnEdit)
+
+                row.append(cell0, cell1, cell2, cell3, cell4)
+
+                document.getElementById("bdy").append(row)
+            })
+        }
+
+        function del(index) {
+            arr = JSON.parse(localStorage.getItem("first"))
+            arr.splice(index, 1)
+            localStorage.setItem("first", JSON.stringify(arr))
+            show()
+
+        }
+
+        function edit(index) {
+            arr = JSON.parse(localStorage.getItem("first"))
+            document.getElementById("txtName").value = arr[index].Name
+            document.getElementById("txtPhone").value = arr[index].Phone
+            document.getElementById("txtAddress").value = arr[index].Address
+
+            editIndex = index
+        }
+        function save() {
+            arr = JSON.parse(localStorage.getItem("first")) || []
+
+            var name = document.getElementById("txtName").value
+            var phone = document.getElementById("txtPhone").value
+            var address = document.getElementById("txtAddress").value
+
+            if (name == "" || phone == "" || address == "") {
+                alert("please fill all fields")
+                return;
+            }
+
+            var obj = {
+                Name: name,
+                Phone: phone,
+                Address: address
+            }
+            arr.push(obj) // json array
+            localStorage.setItem("first", JSON.stringify(arr))
+
+            document.getElementById("txtName").value = ""
+            document.getElementById("txtPhone").value = ""
+            document.getElementById("txtAddress").value = ""
+            show()
+        }
+        function update() {
+            arr = JSON.parse(localStorage.getItem("first")); // re-load
+
+            arr[editIndex].Name = document.getElementById("txtName").value
+            arr[editIndex].Phone = document.getElementById("txtPhone").value
+            arr[editIndex].Address = document.getElementById("txtAddress").value
+
+            localStorage.setItem("first", JSON.stringify(arr))
+
+            document.getElementById("txtName").value = ""
+            document.getElementById("txtPhone").value = ""
+            document.getElementById("txtAddress").value = ""
+
+            editIndex = -1
+
+            show()
+        }
+        function deleteSelected() {
+
+            arr = JSON.parse(localStorage.getItem("first")) || []
+
+            var rows = document.getElementById("bdy").getElementsByTagName("tr")
+
+            var newArr = []
+
+            var i = 0
+
+            while (i < rows.length) {
+
+                if (!rows[i].cells[0].children[0].checked) {
+                    newArr.push(arr[i])
+                }
+
+                i++
+            }
+
+            localStorage.setItem("first", JSON.stringify(newArr))
+
+            document.getElementById("chkAll").checked = false
+
+            show()
+        }
+    </script>
+</body>
+
+</html>

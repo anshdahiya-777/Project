@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      *{
+        margin: 0%;
+      }
+      .main{
+        background-color:black;
+        height: 100vh;
+       
+      }
+      .inner-main1{
+        height: 8vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+      }
+      .inner-main2{
+       
+        min-height: 92vh;
+        display: flex;
+        justify-content: space-evenly;  
+        flex-wrap: wrap;
+        gap: 20px;
+        background-image: url(283466746_5030640206972374_7466013949602750343_n.jpg);
+        background-size: cover;
+        
+        
+      }
+      input{
+        padding: 10px 25px;
+        width: 300px;
+        border-radius: 30px;
+     background-color: greenyellow;
+     color: black;
+     outline: none;
+     border: none;
+      }
+      .box1{
+        background-color: rgb(164, 196, 116);
+        height: 320px;
+        width: 20%;
+         margin-top: 25px;
+           position: relative;
+           display: flex;
+           justify-content: center;
+           align-items: end;
+           overflow: hidden;
+           box-shadow: 0px 5px 40px rgb(108, 151, 43);
+           
+      }
+      .img{
+        height: 100%;
+        width: 100%;
+        
+      }
+      .overlay{
+        background-color: rgb(10, 12, 23);
+        height: 100%;
+        width: 100%;
+        transform: translateY(320px);
+        position: absolute;
+        transition: 0.8s;
+        color: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0.9;
+        gap: 10px;
+        flex-direction: column;
+        color: white;
+      }
+      .box1:hover .overlay{
+        transform: translateY(0px);
+      }
+      .button{
+        background-color: rgb(138, 209, 32);
+        padding:  10px 15px;
+        border-radius: 25px;
+        border: 1px solid green;
+        color: white;
+        transition: 0.5;
+      }
+   button:hover{
+    box-shadow: 0px 5px 40px greenyellow;
+    filter: brightness(2);
+    color: black;
+
+   }
+
+   .btn{
+    background-color: greenyellow;
+    box-shadow: 0px 5px 40px greenyellow; 
+    padding:  10px 15px;
+    border-radius: 25px;
+    color: dark;
+    width: 45%;
+    height: 48px;
+    color: black;
+    margin-top: 20px;
+   }
+   #logo{
+    
+    position: absolute;
+    left: 50px;
+    color: white;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+   }
+   span{
+    color: greenyellow;
+   }
+   .movie-name{
+    font-size: 25px;
+   }
+
+    </style>
+</head>
+<body>
+
+    <div class="main">
+
+        <div class="inner-main1">
+
+          <h2 id="logo">Code Pulse<span>.HWmovies</span></h2>
+        
+        <input  type="text" placeholder="Enter The Name Of The Movie" id="search">
+        <button class="button" onclick="getMovies()">search</button>
+        
+
+        </div>
+
+        <div class="inner-main2" id="bdy">
+         
+        </div>
+        
+    </div> 
+             <script src="index1.js"></script>
+</body>
+</html>

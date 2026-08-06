@@ -1,0 +1,93 @@
+<html>
+
+<head>
+    <title>Document</title>
+</head>
+
+<body>
+    <input id="txtName" type="text" placeholder="Enter Name Here:">
+    <br>
+    <input id="txtPhone" type="text" placeholder="Enter Phone number:">
+    <br>
+    <input id="txtAddress" type="text" placeholder="Enter Address:">
+    <br>
+    <button onclick="save()">save</button>
+    <button onclick="show()">show</button>
+    <br>
+    <table border="2">
+        <thead>
+            <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Address</th>
+            </tr>
+        <tbody id="bdy">
+
+        </tbody>
+        </thead>
+    </table>
+    <script>
+        var arr = []
+        function show() {
+
+            arr = JSON.parse(localStorage.getItem("first"));
+
+            document.getElementById("bdy").innerHTML = "";
+
+            if (arr == null) {
+                return;
+            }
+
+            var i = 0;
+
+            while (i < arr.length) {
+
+                var row = document.createElement("tr");
+
+                var cell1 = document.createElement("td");
+                cell1.innerHTML = arr[i].name;
+
+                var cell2 = document.createElement("td");
+                cell2.innerHTML = arr[i].phone;
+
+                var cell3 = document.createElement("td");
+                cell3.innerHTML = arr[i].Address;
+
+                row.append(cell1);
+                row.append(cell2);
+                row.append(cell3);
+
+
+                document.getElementById("bdy").append(row);
+
+                i++;
+            }
+        }
+
+        function save() {
+            JSON.parse(localStorage.getItem("first")) // Re-Fill
+
+            if (arr == null) {
+                arr = []
+            }
+            var name = document.getElementById("txtName").value
+            var phone = document.getElementById("txtPhone").value
+             var Address = document.getElementById("txtAddress").value
+            arr.push({
+                name: name,
+                phone: phone,
+                Address: Address
+            });
+            localStorage.setItem("first", JSON.stringify(arr))
+           
+            document.getElementById("txtName").value = "";
+            document.getElementById("txtPhone").value = "";
+            document.getElementById("txtAddress").value = "";
+
+            show()
+        }
+
+    </script>
+</body>
+
+</html>

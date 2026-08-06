@@ -1,0 +1,58 @@
+<html>
+    <head>
+        <title>Document</title>
+    </head>
+    <body id="bdy">
+        <input type="text" id="txtcolor">
+        <button onclick="create()">Create</button>
+        <br>
+        <span>Total Div=</span> <span id="result"></span>
+        <br>
+        <script>
+            function create(){
+                var color= document.getElementById("txtcolor").value 
+                var box= document.createElement("div")
+                box.style.height="200px"
+                box.style.width="20%"
+                box.style.border="1px solid black"
+                box.style.margin="1%"
+                box.style.float="left"
+                box.setAttribute("class","block")
+
+                var innerDiv= document.createElement("div")
+                innerDiv.style.height = "15%"
+                innerDiv.style.backgroundColor = color
+
+                var image1= document.createElement("img")
+                image1.src = "images/plus.png"
+                image1.setAttribute("onclick","create()")
+
+              var image2= document.createElement("img")
+                image2.src = "images/close.png"
+                image2.setAttribute("onclick","del(this)")
+                image2.style.float="right"
+
+                innerDiv.append(image1,image2)
+                box.append(innerDiv)
+
+                document.getElementById("bdy").append(box)
+
+                 var all = document.getElementsByClassName("block")
+            console.log(all.length)
+            document.getElementById("result").innerHTML = all.length
+        }
+
+        function del(currentButton) {
+            var innerDiv = currentButton.parentNode
+            var box = innerDiv.parentNode
+            // box.style.display = "none"
+            box.remove()
+
+             var all = document.getElementsByClassName("block")
+            console.log(all.length)
+            document.getElementById("result").innerHTML = all.length
+
+            }
+        </script> 
+    </body>
+</html>

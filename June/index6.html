@@ -1,0 +1,69 @@
+<html>
+<head>
+   
+    <title>Document</title>
+    <style>
+        #box{
+            height: 200px;
+            width: 200px;
+            position: relative;
+            left: 580px;
+            top: 100px;
+            border: 1px solid red;
+            background-size: cover;
+        }
+        #row{
+            text-align: center;
+            position: relative;
+            top: 130px;
+        }
+        button{
+            font-size: 19px;
+            margin: 3px;
+        }
+        h1{
+            text-align: center;
+            position: relative;
+            top: 100px;
+            left: -30px;
+        }
+    </style>
+</head>
+<body>
+    <div id="box">
+
+    </div>
+    <h1 id="title"> </h1>
+
+    <div id="row">
+        <button onclick="set1()">Ansh</button>
+        <button onclick="set2()">Aman</button>
+        <button onclick="set3()">Pawan</button>
+        <button onclick="set4()">Rohan</button>
+    </div>
+
+    <script>
+          function set1()
+          {
+              document.getElementById("box").style.backgroundImage="url('images 1.jpg')"
+              document.getElementById("title").innerHTML="Hey Ansh How are you??"
+              
+          }
+           function set2()
+          {
+              document.getElementById("box").style.backgroundImage="url('images 2.jpg')"
+              document.getElementById("title").innerHTML="Hey Aman How are you??"
+          }
+           function set3()
+          {
+              document.getElementById("box").style.backgroundImage="url('images 3.jpg')"
+              document.getElementById("title").innerHTML="Hey Pawan How are you??"
+          }
+           function set4()
+          {
+              document.getElementById("box").style.backgroundImage="url('images 4.jpg')"
+              document.getElementById("title").innerHTML="Hey Rohan How are you??"
+          }
+    </script>
+</body>
+</html>

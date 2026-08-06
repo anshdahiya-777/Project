@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        span {
+            color: red;
+            margin: 5px;
+            font-size: 19px;
+        }
+
+        h1 {
+            font-size: 27px;
+            margin-left: 10px;
+        }
+
+        #menu {
+            text-align: center;
+        }
+
+        button {
+            margin: 5px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body id="bdy">
+
+    <div id="menu">
+
+    </div>
+    <span>Total Items Found:</span> <span id="count"></span>
+    <select  id="slt">
+        
+    </select>
+    <div id="container">
+
+    </div>
+    <script>
+        var arr = [
+            {
+                "id": 1,
+                "name": "Margherita Pizza",
+                "category": "Fast Food",
+                "price": 299,
+                "rating": 4.7,
+                "description": "Classic pizza with fresh mozzarella, tomatoes, and basil.",
+                "image": "pizza.jpg"
+            },
+            {
+                "id": 2,
+                "name": "Veg Burger",
+                "category": "Fast Food",
+                "price": 149,
+                "rating": 4.5,
+                "description": "Crispy vegetable patty with fresh lettuce and cheese.",
+                "image": "veg_burger.jpg"
+            },
+            {
+                "id": 3,
+                "name": "Pasta Alfredo",
+                "category": "Fast Food",
+                "price": 249,
+                "rating": 4.6,
+                "description": "Creamy Alfredo pasta topped with herbs.",
+                "image": "pasta_alfredo.jpg"
+            },
+            {
+                "id": 4,
+                "name": "Paneer Tikka",
+                "category": "Starter",
+                "price": 229,
+                "rating": 4.8,
+                "description": "Grilled paneer cubes marinated in Indian spices.",
+                "image": "paneer_tikka.jpg"
+            },
+            {
+                "id": 5,
+                "name": "Masala Dosa",
+                "category": "South Indian",
+                "price": 139,
+                "rating": 4.7,
+                "description": "Crispy dosa filled with spiced potato stuffing.",
+                "image": "masala_dosa.jpg"
+            },
+            {
+                "id": 6,
+                "name": "Chocolate Brownie",
+                "category": "Dessert",
+                "price": 129,
+                "rating": 4.8,
+                "description": "Warm chocolate brownie served with ice cream.",
+                "image": "chocolate_brownie.jpg"
+            },
+            {
+                "id": 7,
+                "name": "Cold Coffee",
+                "category": "Beverage",
+                "price": 119,
+                "rating": 4.6,
+                "description": "Chilled coffee blended with milk and ice cream.",
+                "image": "cold_coffee.jpg"
+            },
+            {
+                "id": 8,
+                "name": "Caesar Salad",
+                "category": "Salad",
+                "price": 199,
+                "rating": 4.4,
+                "description": "Fresh lettuce, croutons, parmesan, and Caesar dressing.",
+                "image": "caesar_salad.jpg"
+            },
+            {
+                "id": 9,
+                "name": "Mango Shake",
+                "category": "Beverage",
+                "price": 99,
+                "rating": 4.7,
+                "description": "Fresh mango blended with chilled milk.",
+                "image": "mango_shake.jpg"
+            }
+        ]
+
+
+        var newCat = arr.map(function (obj) {
+            return obj.category
+        })
+       var allName= arr.map(function(obj){
+            return obj.name
+        })
+
+        allName.forEach(function(item){
+            var option=document.createElement("option")
+            option.innerHTML=item
+            document.getElementById("slt").append(option)
+        })
+
+        var obj = new Set(newCat) // duplicasy remove
+        var newArr = [...obj] // spread operator , object to array convert
+
+        newArr.forEach(function (menu) {
+            var btn = document.createElement("button")
+            btn.innerHTML = menu
+            btn.setAttribute("onclick", "setItem(this)")
+            document.getElementById("menu").append(btn)
+        })
+
+        function setItem(currntButton) {
+            var menuArr = arr.filter(function (obj) {
+                return obj.category == currntButton.innerHTML
+            })
+            document.getElementById("count").innerHTML=menuArr.length
+            document.getElementById("container").innerHTML = ""
+            menuArr.forEach(function (obj) {
+                var box = document.createElement("div")
+                box.style.height = "300px"
+                box.style.width = "25%"
+                box.style.margin = "4%"
+                box.style.float = "left"
+                box.style.border = "1px solid black"
+
+                var image = document.createElement("img")
+                image.style.height = "60%"
+                image.style.width = "100%"
+                image.src = obj.image
+
+                var spanName = document.createElement("span")
+                spanName.innerHTML = obj.name
+
+                var spanPrice = document.createElement("span")
+                spanPrice.innerHTML = obj.price
+
+                var hCategory = document.createElement("h1")
+                hCategory.innerHTML = obj.category
+
+                box.append(image)
+
+                box.append(spanName, spanPrice)
+                box.append(hCategory)
+                document.getElementById("container").append(box)
+
+
+            })
+        }
+
+        arr.forEach(function (obj) {
+            var box = document.createElement("div")
+            box.style.height = "200px"
+            box.style.width = "25%"
+            box.style.margin = "4%"
+            box.style.float = "left"
+            box.style.border = "1px solid black"
+
+            var image = document.createElement("img")
+            image.style.height = "60%"
+            image.style.width = "100%"
+            image.src = obj.image
+
+            var spanName = document.createElement("span")
+            spanName.innerHTML = obj.name
+
+            var spanPrice = document.createElement("span")
+            spanPrice.innerHTML = obj.price
+
+            var hCategory = document.createElement("h1")
+            hCategory.innerHTML = obj.category
+
+            box.append(image)
+
+            box.append(spanName, spanPrice)
+            box.append(hCategory)
+            document.getElementById("container").append(box)
+
+
+        })
+
+
+    </script>
+</body>
+
+</html>
